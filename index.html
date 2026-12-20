@@ -1430,9 +1430,9 @@
        RESUME CONFIGURATION — Replace with any Google Drive PDF File ID
        (From link: https://drive.google.com/file/d/<FILE_ID>/view)
        ===================================================================== */
-    const RESUME_DRIVE_FILE_ID = "1KjBLyc85VcrbR7-yyDB7vzxlFPE6zBbP";
-    const RESUME_PREVIEW_URL = `https://drive.google.com/file/d/${RESUME_DRIVE_FILE_ID}/preview`;
-    const RESUME_DOWNLOAD_URL = `https://drive.google.com/uc?export=download&id=${RESUME_DRIVE_FILE_ID}`;
+    const RESUME_DRIVE_FILE_ID = "LOCAL_PDF";
+    const RESUME_PREVIEW_URL = "./resume.pdf";
+    const RESUME_DOWNLOAD_URL = "./resume.pdf";
 
     document.addEventListener('DOMContentLoaded', function () {
       'use strict';
@@ -1440,7 +1440,7 @@
       /* -------------------------------------------------------------------
          1. WIRE RESUME DOWNLOAD LINKS
          ------------------------------------------------------------------- */
-      const isResumeConfigured =
+const isResumeConfigured =
         RESUME_DRIVE_FILE_ID &&
         RESUME_DRIVE_FILE_ID.trim() !== '' &&
         RESUME_DRIVE_FILE_ID.indexOf('YOUR_GOOGLE_DRIVE') === -1;
@@ -1448,10 +1448,15 @@
       const resumeDownloadPrimary = document.getElementById('resumeDownloadPrimary');
       const resumeDownloadFallback = document.getElementById('resumeDownloadFallback');
       if (isResumeConfigured) {
-        if (resumeDownloadPrimary) resumeDownloadPrimary.href = RESUME_DOWNLOAD_URL;
-        if (resumeDownloadFallback) resumeDownloadFallback.href = RESUME_DOWNLOAD_URL;
+        if (resumeDownloadPrimary) {
+          resumeDownloadPrimary.href = RESUME_DOWNLOAD_URL;
+          resumeDownloadPrimary.setAttribute('download', 'Sai_Kaushik_Dhara_Resume.pdf');
+        }
+        if (resumeDownloadFallback) {
+          resumeDownloadFallback.href = RESUME_DOWNLOAD_URL;
+          resumeDownloadFallback.setAttribute('download', 'Sai_Kaushik_Dhara_Resume.pdf');
+        }
       }
-
       /* -------------------------------------------------------------------
          2. UTILITIES: TOAST, IFRAME-SAFE CLIPBOARD & CODE HIGHLIGHTER
          ------------------------------------------------------------------- */
